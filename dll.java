@@ -72,14 +72,57 @@ public class dll {
         tail=node;
         size=size+1;
     }
+
+     public Node get(int index)
+
+    {
+
+          Node node = head;
+
+            for(int i=0;i<index-1;i++)
+
+            {
+
+                node=node.next;
+
+            }
+
+            return node;
+
+    }
+    public void insert(int index,int val)
+    {
+        
+        if(index<=0)
+        {
+            insertfirst(val);
+            return;
+        }
+        else if(index==size-1)
+        {
+            insertlast(val);
+            return;
+        }
+        else
+        {
+          Node node=new Node(val);
+          Node vol=get(index);
+          node.next=vol.next;
+          vol.next=node;
+          node.prev=vol;
+          node.next.prev=node;
+        }
+
+    }
     public static void main(String[] args) {
         dll list = new dll();
-        list.insertlast(15);
+        list.insertfirst(15);
         list.insertlast(30);
         list.insertlast(45);
         list.insertlast(60);
         list.insertlast(75);
         list.insertlast(90);
+        list.insert(1,7);
         list.display();
     }
 }
