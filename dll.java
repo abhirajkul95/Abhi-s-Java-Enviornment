@@ -58,12 +58,28 @@ public class dll {
         System.out.println("START");
     }
 
+    public void insertlast(int val)
+    {
+        Node node =new Node(val);
+       if(tail==null)
+       {
+        insertfirst(val);
+        return;
+       }
+
+        tail.next=node;
+        node.prev=tail;
+        tail=node;
+        size=size+1;
+    }
     public static void main(String[] args) {
         dll list = new dll();
-        list.insertfirst(15);
-        list.insertfirst(30);
-        list.insertfirst(45);
-        list.insertfirst(60);
+        list.insertlast(15);
+        list.insertlast(30);
+        list.insertlast(45);
+        list.insertlast(60);
+        list.insertlast(75);
+        list.insertlast(90);
         list.display();
     }
 }
